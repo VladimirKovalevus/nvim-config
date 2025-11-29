@@ -1,0 +1,55 @@
+vim.filetype.add({
+	extension = {
+		vue = "vue",
+	},
+})
+
+vim.lsp.config("vuels", {
+	cmd = { "vls" },
+	filetypes = { "vue" },
+	root_markers = { "package.json" },
+	settings = {
+		vetur = {
+			-- Validation configuration
+			validation = {
+				template = true,
+				script = true,
+				style = true,
+				templateProps = true,
+				interpolation = true,
+			},
+			-- Completion configuration
+			completion = {
+				autoImport = true,
+				useScaffoldSnippets = true,
+				tagCasing = "kebab", -- or 'initial'
+			},
+			-- Formatting configuration
+			format = {
+				defaultFormatter = {
+					js = "prettier",
+					ts = "prettier",
+				},
+				defaultFormatterOptions = {
+					js = {
+						semi = false,
+						singleQuote = true,
+					},
+					ts = {
+						semi = false,
+						singleQuote = true,
+					},
+				},
+				scriptInitialIndent = false,
+				styleInitialIndent = false,
+			},
+			-- Other settings
+			useWorkspaceDependencies = false,
+			experimental = {
+				templateInterpolationService = false,
+			},
+		},
+	},
+})
+
+vim.lsp.enable("vuels")
