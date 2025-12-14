@@ -6,11 +6,18 @@ return {
 	config = function()
 		local null_ls = require("null-ls")
 		null_ls.setup({
-			timeout = 10000,
+			timeout = 3000, -- Reduced from 10000ms to 3000ms
+			debounce = 200, -- Add debounce to reduce excessive calls
 			sources = {
 				null_ls.builtins.formatting.stylua,
-				null_ls.builtins.formatting.goimports,
-				null_ls.builtins.formatting.golines,
+				-- OPTIMIZED: Use gofmt instead of goimports/golines for better performance
+				-- gofmt is much faster and is built into Go
+				null_ls.builtins.formatting.gofmt,
+				-- COMMENTED OUT: golines is very slow, disable for performance
+				-- null_ls.builtins.formatting.golines,
+				-- COMMENTED OUT: goimports can be slow on large projects
+				-- Uncomment if you need import management
+				-- null_ls.builtins.formatting.goimports,
 				null_ls.builtins.formatting.prettier.with({
 					extra_args = { "--single-quote" },
 					filetypes = {
@@ -43,13 +50,13 @@ return {
 				-- }),
 			},
 			on_attach = function(client, bufnr)
-				-- Format on save using null-ls
 				if client.supports_method("textDocument/formatting") then
 					vim.api.nvim_create_autocmd("BufWritePre", {
 						buffer = bufnr,
 						callback = function()
 							vim.lsp.buf.format({
 								bufnr = bufnr,
+								timeout_ms = 1000, -- Quick timeout
 								filter = function(c)
 									return c.name == "null-ls"
 								end,

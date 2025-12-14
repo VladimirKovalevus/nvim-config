@@ -276,6 +276,51 @@ return {
 				gopls = {
 					filetypes = { "go", "gomod", "gowork", "gotmpl", "gosum" }, -- File types that this server will handle
 					root_markers = { "go.mod", "go.work", ".git" },
+					settings = {
+						gopls = {
+							-- Performance optimizations
+							analyses = {
+								unusedparams = true,
+								shadow = false, -- Disable shadow analysis for performance
+								unusedwrite = false, -- Disable for performance
+							},
+							-- Reduce memory usage
+							codelenses = {
+								gc_details = false, -- Disable GC details codelens
+								generate = true,
+								regenerate_cgo = true,
+								tidy = false, -- Disable go mod tidy codelens
+								upgrade_dependency = false, -- Disable upgrade dependency codelens
+								vendor = false,
+							},
+							-- Improve completion performance
+							matcher = "Fuzzy",
+							experimentalPostfixCompletions = false, -- Disable for performance
+							-- Reduce diagnostic computation
+							diagnosticsDelay = "500ms", -- Increase delay before computing diagnostics
+							staticcheck = false, -- Disable staticcheck for faster diagnostics
+							-- Memory optimizations
+							gofumpt = false, -- Use standard gofmt for speed
+							-- Hints can slow down the editor
+							hints = {
+								assignVariableTypes = false,
+								compositeLiteralFields = false,
+								compositeLiteralTypes = false,
+								constantValues = false,
+								functionTypeParameters = false,
+								parameterNames = false,
+								rangeVariableTypes = false,
+							},
+							-- Build optimizations
+							buildFlags = { "-tags=integration" },
+							env = {
+								GOFLAGS = "-tags=integration",
+							},
+							-- Disable some features for speed
+							semanticTokens = false, -- Disable semantic tokens
+							vulncheck = "Off", -- Disable vulnerability checking
+						},
+					},
 				},
 
 				lua_ls = {
@@ -293,6 +338,9 @@ return {
 					},
 				},
 
+				vtsls = {
+					filetypes = { "vue" },
+				},
 				vue_ls = {
 					filetypes = { "vue" },
 					init_options = {
