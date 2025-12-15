@@ -45,6 +45,11 @@ return {
 	{
 		"pmizio/typescript-tools.nvim",
 		dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
+		-- Conditionally disable in Vue projects to avoid conflicts with vtsls/vue_ls
+		cond = function()
+			local project_utils = require("utils.project")
+			return not project_utils.is_vue_project()
+		end,
 		opts = {
 			on_attach = function(client, bufnr)
 				client.server_capabilities.documentFormattingProvider = false

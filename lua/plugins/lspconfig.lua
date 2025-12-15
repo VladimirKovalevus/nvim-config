@@ -385,10 +385,44 @@ return {
 			require("mason-lspconfig").setup({
 				ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
 				automatic_installation = false, -- CHANGED: Disabled to prevent auto-installing unwanted servers
+				automatic_enable = {
+					exclude = { "vtsls" },
+				},
 				ui = {
 					check_outdated_servers_on_open = false,
 				},
 			})
+
+			-- Import project detection utilities
+			-- local project_utils = require("utils.project")
+
+			-- Setup handlers with conditional logic based on project type
+			-- require("mason-lspconfig").setup_handlers({
+			-- 	-- Default handler for all servers not explicitly handled below
+			-- 	function(server_name)
+			-- 		local server_config = servers[server_name] or {}
+			-- 		server_config.capabilities = capabilities
+			-- 		require("lspconfig")[server_name].setup(server_config)
+			-- 	end,
+			--
+			-- 	-- Conditional handler for vtsls - only activate in Vue projects
+			-- 	["vtsls"] = function()
+			-- 		if project_utils.is_vue_project() then
+			-- 			local server_config = servers["vtsls"] or {}
+			-- 			server_config.capabilities = capabilities
+			-- 			require("lspconfig").vtsls.setup(server_config)
+			-- 		end
+			-- 	end,
+			--
+			-- 	-- Conditional handler for vue_ls (volar) - only activate in Vue projects
+			-- 	["vue_ls"] = function()
+			-- 		if project_utils.is_vue_project() then
+			-- 			local server_config = servers["vue_ls"] or {}
+			-- 			server_config.capabilities = capabilities
+			-- 			require("lspconfig").volar.setup(server_config)
+			-- 		end
+			-- 	end,
+			-- })
 		end,
 	},
 }
