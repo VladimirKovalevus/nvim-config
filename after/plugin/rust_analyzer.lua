@@ -14,12 +14,12 @@ vim.lsp.config("rust_analyzer", {
 		["rust-analyzer"] = {
 			cargo = {
 				allFeatures = true,
-				},
+			},
 			checkOnSave = true,
 			check = {
 				allFeatures = true,
 				command = "clippy",
-				},
+			},
 			procMacro = {
 				enable = true,
 			},

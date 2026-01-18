@@ -15,10 +15,28 @@ if utils.is_vue_project() then
 	local vtsls_config = {
 		settings = {
 			vtsls = {
+				experimental = {
+					completion = {
+						enableServerSideFuzzyMatch = true,
+					},
+				},
 				tsserver = {
 					globalPlugins = {
 						vue_plugin,
 					},
+				},
+			},
+			typescript = {
+				preferences = {
+					importModuleSpecifier = "non-relative",
+				},
+				tsserver = {
+					maxTsServerMemory = 8192,
+				},
+			},
+			javascript = {
+				preferences = {
+					importModuleSpecifier = "non-relative",
 				},
 			},
 		},

@@ -24,7 +24,7 @@ M.is_vue_project = function()
 	local content = file:read("*all")
 	file:close()
 
-	local is_vue = content:match('"vue"%s*:') ~= nil
+	local is_vue = content:match("vue.*:") ~= nil
 
 	project_cache[cwd] = is_vue
 
